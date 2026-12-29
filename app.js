@@ -1,4 +1,3 @@
-
 const VALID_CODE = 'JMV-A09-J31';
 const LOADING_DURATION_MS = 6000;
 const REDIRECT_SECONDS = 75;
@@ -13,6 +12,7 @@ const views = {
 const els = {
   form: document.getElementById('code-form'),
   input: document.getElementById('code-input'),
+  submitBtn: document.getElementById('submit-btn'),
   error: document.getElementById('error-msg'),
   gateCard: document.querySelector('.gate-card'),
   jumpingText: document.getElementById('jumping-text'),
@@ -38,6 +38,8 @@ function initParticles() {
   const canvas = els.canvas;
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
   let width = 0;
   let height = 0;
   let particles = [];
@@ -102,6 +104,7 @@ function initParticles() {
 /* ==================== TRANSICIÓN ENTRE VISTAS ==================== */
 function showView(targetName) {
   Object.entries(views).forEach(([name, el]) => {
+    if (!el) return;
     if (name === targetName) {
       el.hidden = false;
       requestAnimationFrame(() => {
@@ -116,6 +119,7 @@ function showView(targetName) {
 
 /* ==================== PREPARAR LETRAS QUE SALTAN ==================== */
 function buildJumpingText(text) {
+  if (!els.jumpingText) return;
   els.jumpingText.innerHTML = '';
   Array.from(text).forEach((char, index) => {
     const span = document.createElement('span');
@@ -132,22 +136,30 @@ function buildJumpingText(text) {
 }
 
 /* ==================== VALIDACIÓN DE CÓDIGO ==================== */
-function handleCodeSubmit(event) {
-  event.preventDefault();
-  const entered = els.input.value.trim().toUpperCase();
+function validateCode() {
+  const entered = (els.input?.value || '').trim().toUpperCase();
 
   if (entered !== VALID_CODE) {
     els.error.textContent = 'Código incorrecto. Intenta de nuevo.';
-    els.gateCard.classList.remove('shake');
-    void els.gateCard.offsetWidth;
-    els.gateCard.classList.add('shake');
-    els.input.focus();
-    els.input.select();
+    els.gateCard?.classList.remove('shake');
+    if (els.gateCard) void els.gateCard.offsetWidth;
+    els.gateCard?.classList.add('shake');
+    els.input?.focus();
+    els.input?.select();
     return;
   }
 
   els.error.textContent = '';
   startLoadingSequence();
+}
+
+function handleCodeSubmit(event) {
+  if (event) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+  validateCode();
+  return false;
 }
 
 /* ==================== PANTALLA DE CARGA (~6 SEGUNDOS) ==================== */
@@ -202,7 +214,7 @@ function setupEmbeddedVideo() {
   if (!els.video) return;
   const source = els.video.querySelector('source');
   const markMissing = () => {
-    els.videoFallback.hidden = false;
+    if (els.videoFallback) els.videoFallback.hidden = false;
   };
   els.video.addEventListener('error', markMissing);
   if (source) {
@@ -246,23 +258,37 @@ function startRedirectCountdown() {
 
 /* ==================== EVENTOS ==================== */
 function bindEvents() {
-  els.form.addEventListener('submit', handleCodeSubmit);
+  els.form?.addEventListener('submit', handleCodeSubmit);
+  els.submitBtn?.addEventListener('click', handleCodeSubmit);
+  els.input?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      validateCode();
+    }
+  });
 
-  els.btnGoNow.addEventListener('click', () => {
+  els.btnGoNow?.addEventListener('click', () => {
     window.location.href = RICK_ROLL_URL;
   });
 
-  els.btnToggleTimer.addEventListener('click', () => {
+  els.btnToggleTimer?.addEventListener('click', () => {
     timerPaused = !timerPaused;
     els.btnToggleTimer.textContent = timerPaused ? 'Reanudar' : 'Pausar';
   });
 }
 
 function init() {
-  initParticles();
   bindEvents();
-  els.input.focus();
+  try {
+    initParticles();
+  } catch (err) {
+    console.error('Error iniciando partículas:', err);
+  }
+  els.input?.focus();
 }
 
-init();
-```
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
