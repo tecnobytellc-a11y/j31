@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Fondo animado multicapa (negro, verde esmeralda y azul eléctrico) -->
+  <!-- Fondo animado ligero (negro, verde esmeralda y azul eléctrico) -->
   <div class="bg-stage" aria-hidden="true">
     <div class="aurora aurora-1"></div>
     <div class="aurora aurora-2"></div>
@@ -166,17 +166,16 @@
           </div>
         </header>
 
-        <!-- Tarjeta del video incrustado (sin controles ni interacción) -->
+        <!-- Tarjeta del video incrustado (sin controles, con audio) -->
         <div class="glass-card video-card">
           <div class="card-glow"></div>
 
-          <div class="video-frame" aria-hidden="true">
+          <div class="video-frame">
             <!-- Coloca tu archivo video.mp4 en la raíz del repositorio de GitHub -->
             <video
               id="main-video"
               autoplay
               loop
-              muted
               playsinline
               disablepictureinpicture
               controlslist="nodownload noplaybackrate noremoteplayback nofullscreen"
@@ -185,6 +184,10 @@
             >
               <source src="./video.mp4" type="video/mp4" />
             </video>
+            <!-- Botón discreto solo si el navegador del teléfono bloquea el audio automático -->
+            <button id="unmute-btn" class="unmute-btn" type="button" hidden>
+              🔊 Activar audio
+            </button>
             <div id="video-fallback" class="video-fallback" hidden>
               <p>Coloca tu archivo <code>video.mp4</code> en la raíz de tu repositorio de GitHub para que se reproduzca aquí.</p>
             </div>
