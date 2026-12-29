@@ -58,7 +58,13 @@
           Ingresa el código visible en el remitente de la tarjeta para seguir la secuencia de la web.
         </p>
 
-        <form id="code-form" class="code-form" autocomplete="off">
+        <form
+          id="code-form"
+          class="code-form"
+          action="javascript:void(0)"
+          autocomplete="off"
+          onsubmit="return false;"
+        >
           <div class="input-wrap">
             <input
               id="code-input"
@@ -71,7 +77,7 @@
             />
             <span class="input-shine"></span>
           </div>
-          <button id="submit-btn" class="btn-neon" type="submit">
+          <button id="submit-btn" class="btn-neon" type="button">
             <span>Entrar</span>
           </button>
         </form>
