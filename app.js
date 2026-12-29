@@ -21,6 +21,7 @@ const els = {
   loadingStep: document.getElementById('loading-step'),
   progressFill: document.getElementById('progress-fill'),
   video: document.getElementById('main-video'),
+  unmuteBtn: document.getElementById('unmute-btn'),
   videoFallback: document.getElementById('video-fallback'),
   countdownValue: document.getElementById('countdown-value'),
   countdownFill: document.getElementById('countdown-fill'),
@@ -32,8 +33,10 @@ const els = {
 let redirectRemaining = REDIRECT_SECONDS;
 let redirectInterval = null;
 let timerPaused = false;
+let particlesRafId = null;
+let particlesPaused = false;
 
-/* ==================== PARTÍCULAS ANIMADAS DEL FONDO ==================== */
+/* ==================== PARTÍCULAS LIGERAS (SIN LAG EN MÓVIL) ==================== */
 function initParticles() {
   const canvas = els.canvas;
   if (!canvas) return;
@@ -52,19 +55,25 @@ function initParticles() {
   }
 
   function createParticles() {
-    const count = Math.min(68, Math.max(26, Math.floor((width * height) / 22000)));
+    const isMobile = width < 768;
+    const count = isMobile ? 16 : 36;
     particles = Array.from({ length: count }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      r: Math.random() * 2.4 + 0.8,
-      vx: (Math.random() - 0.5) * 0.65,
-      vy: (Math.random() - 0.5) * 0.65,
+      r: Math.random() * 2 + 1,
+      vx: (Math.random() - 0.5) * 0.55,
+      vy: (Math.random() - 0.5) * 0.55,
       color: colors[Math.floor(Math.random() * colors.length)],
-      alpha: Math.random() * 0.65 + 0.25
+      alpha: Math.random() * 0.55 + 0.25
     }));
   }
 
   function draw() {
+    if (particlesPaused) {
+      particlesRafId = null;
+      return;
+    }
+
     ctx.clearRect(0, 0, width, height);
 
     for (let i = 0; i < particles.length; i += 1) {
@@ -81,14 +90,11 @@ function initParticles() {
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       ctx.fillStyle = p.color;
       ctx.globalAlpha = p.alpha;
-      ctx.shadowBlur = 12;
-      ctx.shadowColor = p.color;
       ctx.fill();
     }
 
-    ctx.shadowBlur = 0;
     ctx.globalAlpha = 1;
-    requestAnimationFrame(draw);
+    particlesRafId = requestAnimationFrame(draw);
   }
 
   resize();
@@ -99,6 +105,14 @@ function initParticles() {
     resize();
     createParticles();
   });
+}
+
+function pauseParticlesForVideo() {
+  particlesPaused = true;
+  if (particlesRafId) {
+    cancelAnimationFrame(particlesRafId);
+    particlesRafId = null;
+  }
 }
 
 /* ==================== TRANSICIÓN ENTRE VISTAS ==================== */
@@ -135,6 +149,17 @@ function buildJumpingText(text) {
   });
 }
 
+/* ==================== DESBLOQUEO DE AUDIO EN MÓVILES ==================== */
+function unlockVideoAudio() {
+  if (!els.video) return;
+  try {
+    // Al pulsar "Entrar" se intenta preparar el elemento de video con permiso de usuario
+    els.video.load();
+  } catch (err) {
+    console.warn('No se pudo precargar video:', err);
+  }
+}
+
 /* ==================== VALIDACIÓN DE CÓDIGO ==================== */
 function validateCode() {
   const entered = (els.input?.value || '').trim().toUpperCase();
@@ -150,6 +175,7 @@ function validateCode() {
   }
 
   els.error.textContent = '';
+  unlockVideoAudio();
   startLoadingSequence();
 }
 
@@ -206,6 +232,10 @@ function startLoadingSequence() {
 /* ==================== PANTALLA PRINCIPAL Y CUENTA REGRESIVA ==================== */
 function showMainScreen() {
   showView('main');
+  // Pausa las partículas de canvas en móviles para que el video corra fluido
+  if (window.innerWidth < 768) {
+    pauseParticlesForVideo();
+  }
   setupEmbeddedVideo();
   startRedirectCountdown();
 }
@@ -220,15 +250,26 @@ function setupEmbeddedVideo() {
   if (source) {
     source.addEventListener('error', markMissing);
   }
-  els.video.addEventListener('pause', () => {
-    if (!els.video.ended) {
-      els.video.play().catch(() => {});
-    }
-  });
   els.video.addEventListener('contextmenu', (e) => e.preventDefault());
-  els.video.muted = true;
+
   els.video.loop = true;
-  els.video.play().catch(() => {});
+  els.video.muted = false;
+  els.video.volume = 1;
+
+  const playPromise = els.video.play();
+  if (playPromise !== undefined) {
+    playPromise
+      .then(() => {
+        if (els.unmuteBtn) els.unmuteBtn.hidden = true;
+      })
+      .catch(() => {
+        // Si el navegador móvil bloqueó autoplay con audio, inicia en silencio
+        // y muestra el botón discreto para activar el audio con un toque
+        els.video.muted = true;
+        els.video.play().catch(() => {});
+        if (els.unmuteBtn) els.unmuteBtn.hidden = false;
+      });
+  }
 }
 
 function updateCountdownUI() {
@@ -265,6 +306,15 @@ function bindEvents() {
       e.preventDefault();
       validateCode();
     }
+  });
+
+  els.unmuteBtn?.addEventListener('click', () => {
+    if (!els.video) return;
+    els.video.muted = false;
+    els.video.volume = 1;
+    els.video.currentTime = 0;
+    els.video.play().catch(() => {});
+    els.unmuteBtn.hidden = true;
   });
 
   els.btnGoNow?.addEventListener('click', () => {
