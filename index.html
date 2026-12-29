@@ -55,7 +55,7 @@
 
         <h1 class="gate-title">Ingresa tu código</h1>
         <p class="gate-desc">
-          Esta página está protegida. Escribe el código secreto para desbloquear la sorpresa.
+          Ingresa el código visible en el remitente de la tarjeta para seguir la secuencia de la web.
         </p>
 
         <form id="code-form" class="code-form" autocomplete="off">
@@ -160,21 +160,24 @@
           </div>
         </header>
 
-        <!-- Tarjeta del video en el centro -->
+        <!-- Tarjeta del video incrustado (sin controles ni interacción) -->
         <div class="glass-card video-card">
           <div class="card-glow"></div>
 
-          <div class="video-frame">
+          <div class="video-frame" aria-hidden="true">
             <!-- Coloca tu archivo video.mp4 en la raíz del repositorio de GitHub -->
             <video
               id="main-video"
-              controls
+              autoplay
+              loop
+              muted
               playsinline
-              preload="metadata"
-              poster=""
+              disablepictureinpicture
+              controlslist="nodownload noplaybackrate noremoteplayback nofullscreen"
+              tabindex="-1"
+              preload="auto"
             >
               <source src="./video.mp4" type="video/mp4" />
-              Tu navegador no soporta la reproducción de video.
             </video>
             <div id="video-fallback" class="video-fallback" hidden>
               <p>Coloca tu archivo <code>video.mp4</code> en la raíz de tu repositorio de GitHub para que se reproduzca aquí.</p>
@@ -183,7 +186,7 @@
 
           <!-- Texto pequeño solicitado justo debajo del video con el logo de Frito Lay inline -->
           <p class="caption-note">
-            mala mía hermanasa, no compré unos mejores porque mielda, quedé
+            Mala mía hermanasa, no compré unos mejores porque mielda, quedé
             <span class="inline-logo-wrap" title="Frito Lay">
               <img
                 src="./frito-lay-logo.png"
@@ -193,7 +196,7 @@
               />
               <span class="inline-logo-fallback" hidden>[LOGO FRITO LAY]</span>
             </span>
-            hasta que empiece a chambear o me caiga alguna vuelta (ah por cierto mandé otras marisqueritas porque me dió penita
+            hasta que empiece a chambear o me caiga alguna vuelta (ah por cierto mandé otras marisqueritas porque me dió penita mandar solo los audi).
           </p>
         </div>
 
