@@ -149,17 +149,6 @@ function buildJumpingText(text) {
   });
 }
 
-/* ==================== DESBLOQUEO DE AUDIO EN MÓVILES ==================== */
-function unlockVideoAudio() {
-  if (!els.video) return;
-  try {
-    // Al pulsar "Entrar" se intenta preparar el elemento de video con permiso de usuario
-    els.video.load();
-  } catch (err) {
-    console.warn('No se pudo precargar video:', err);
-  }
-}
-
 /* ==================== VALIDACIÓN DE CÓDIGO ==================== */
 function validateCode() {
   const entered = (els.input?.value || '').trim().toUpperCase();
@@ -175,7 +164,13 @@ function validateCode() {
   }
 
   els.error.textContent = '';
-  unlockVideoAudio();
+
+  // Asegura que el video esté en pausa y en el inicio durante la pantalla de carga
+  if (els.video) {
+    els.video.pause();
+    els.video.currentTime = 0;
+  }
+
   startLoadingSequence();
 }
 
@@ -231,11 +226,14 @@ function startLoadingSequence() {
 
 /* ==================== PANTALLA PRINCIPAL Y CUENTA REGRESIVA ==================== */
 function showMainScreen() {
+  document.body.classList.add('video-mode');
   showView('main');
-  // Pausa las partículas de canvas en móviles para que el video corra fluido
+
+  // Pausa las partículas de canvas en móviles para liberar GPU durante el video
   if (window.innerWidth < 768) {
     pauseParticlesForVideo();
   }
+
   setupEmbeddedVideo();
   startRedirectCountdown();
 }
@@ -253,6 +251,7 @@ function setupEmbeddedVideo() {
   els.video.addEventListener('contextmenu', (e) => e.preventDefault());
 
   els.video.loop = true;
+  els.video.currentTime = 0;
   els.video.muted = false;
   els.video.volume = 1;
 
@@ -263,8 +262,8 @@ function setupEmbeddedVideo() {
         if (els.unmuteBtn) els.unmuteBtn.hidden = true;
       })
       .catch(() => {
-        // Si el navegador móvil bloqueó autoplay con audio, inicia en silencio
-        // y muestra el botón discreto para activar el audio con un toque
+        // Si el navegador móvil bloqueó autoplay con audio tras la carga,
+        // inicia en silencio y muestra el botón discreto para activar el audio con un toque
         els.video.muted = true;
         els.video.play().catch(() => {});
         if (els.unmuteBtn) els.unmuteBtn.hidden = false;
