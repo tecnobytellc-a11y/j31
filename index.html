@@ -1,0 +1,249 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acceso Especial · Qlq</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Fondo animado multicapa (negro, verde esmeralda y azul eléctrico) -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
+    <div class="grid-overlay"></div>
+    <canvas id="particles-canvas"></canvas>
+  </div>
+
+  <!-- Contenedor principal -->
+  <main class="app-shell">
+    <!-- ==================== PANTALLA 1: ACCESO / CÓDIGO ==================== -->
+    <section id="view-gate" class="view active" aria-label="Validación de código">
+      <!-- Stickers flotantes de WhatsApp (reemplaza src con tus archivos en la raíz del repo) -->
+      <div class="sticker-slot sticker-tl" data-label="Sticker 1">
+        <img
+          src="./sticker-1.webp"
+          alt="Sticker de WhatsApp 1"
+          onerror="this.parentElement.classList.add('is-placeholder')"
+        />
+        <span class="sticker-hint">Sticker 1<br /><code>./sticker-1.webp</code></span>
+      </div>
+
+      <div class="sticker-slot sticker-br" data-label="Sticker 2">
+        <img
+          src="./sticker-2.webp"
+          alt="Sticker de WhatsApp 2"
+          onerror="this.parentElement.classList.add('is-placeholder')"
+        />
+        <span class="sticker-hint">Sticker 2<br /><code>./sticker-2.webp</code></span>
+      </div>
+
+      <div class="glass-card gate-card">
+        <div class="card-glow"></div>
+        <div class="eyebrow">
+          <span class="pulse-dot"></span>
+          <span>Módulo de Acceso Privado</span>
+        </div>
+
+        <h1 class="gate-title">Ingresa tu código</h1>
+        <p class="gate-desc">
+          Esta página está protegida. Escribe el código secreto para desbloquear la sorpresa.
+        </p>
+
+        <form id="code-form" class="code-form" autocomplete="off">
+          <div class="input-wrap">
+            <input
+              id="code-input"
+              type="text"
+              inputmode="text"
+              spellcheck="false"
+              placeholder="Ej: XXX-XXX-XXX"
+              aria-label="Código de acceso"
+              maxlength="16"
+            />
+            <span class="input-shine"></span>
+          </div>
+          <button id="submit-btn" class="btn-neon" type="submit">
+            <span>Entrar</span>
+          </button>
+        </form>
+
+        <p id="error-msg" class="error-msg" role="alert" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA 2: CARGA GLASSMORPHISM (~6s) ==================== -->
+    <section id="view-loading" class="view" aria-label="Validando identidad" hidden>
+      <div class="sticker-slot sticker-tr" data-label="Sticker 3">
+        <img
+          src="./sticker-3.webp"
+          alt="Sticker de WhatsApp 3"
+          onerror="this.parentElement.classList.add('is-placeholder')"
+        />
+        <span class="sticker-hint">Sticker 3<br /><code>./sticker-3.webp</code></span>
+      </div>
+
+      <div class="sticker-slot sticker-bl" data-label="Sticker 4">
+        <img
+          src="./sticker-4.webp"
+          alt="Sticker de WhatsApp 4"
+          onerror="this.parentElement.classList.add('is-placeholder')"
+        />
+        <span class="sticker-hint">Sticker 4<br /><code>./sticker-4.webp</code></span>
+      </div>
+
+      <div class="glass-card loading-card">
+        <div class="card-glow"></div>
+
+        <!-- Núcleo visual animado tipo escáner -->
+        <div class="scanner-orb" aria-hidden="true">
+          <div class="ring ring-outer"></div>
+          <div class="ring ring-mid"></div>
+          <div class="ring ring-inner"></div>
+          <div class="core-glow"></div>
+          <div class="scan-line"></div>
+          <span id="loading-percent" class="orb-percent">0%</span>
+        </div>
+
+        <!-- Texto cuyas letras saltan en simultáneo / onda -->
+        <h2 id="jumping-text" class="jumping-text" aria-label="Validando Identidad...">
+          Validando Identidad...
+        </h2>
+
+        <p id="loading-status" class="loading-status">Iniciando verificación segura…</p>
+
+        <div class="progress-track" aria-hidden="true">
+          <div id="progress-fill" class="progress-fill"></div>
+          <div class="progress-glare"></div>
+        </div>
+
+        <div class="loading-meta">
+          <span>CLAVE: <strong class="mono-accent">JMV-•••-J31</strong></span>
+          <span id="loading-step">Paso 1 / 4</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA 3: PRINCIPAL ==================== -->
+    <section id="view-main" class="view" aria-label="Mensaje principal" hidden>
+      <div class="main-wrapper">
+        <!-- Encabezado con título animado -->
+        <header class="hero-header">
+          <div class="sticker-slot sticker-inline-left" data-label="Sticker 5">
+            <img
+              src="./sticker-5.webp"
+              alt="Sticker de WhatsApp 5"
+              onerror="this.parentElement.classList.add('is-placeholder')"
+            />
+            <span class="sticker-hint">Sticker 5<br /><code>./sticker-5.webp</code></span>
+          </div>
+
+          <h1 class="hero-title" aria-label="Qlq hermanasaa">
+            <span class="hero-title-inner">Qlq hermanasaa</span>
+          </h1>
+
+          <div class="sticker-slot sticker-inline-right" data-label="Sticker 6">
+            <img
+              src="./sticker-6.webp"
+              alt="Sticker de WhatsApp 6"
+              onerror="this.parentElement.classList.add('is-placeholder')"
+            />
+            <span class="sticker-hint">Sticker 6<br /><code>./sticker-6.webp</code></span>
+          </div>
+        </header>
+
+        <!-- Tarjeta del video en el centro -->
+        <div class="glass-card video-card">
+          <div class="card-glow"></div>
+
+          <div class="video-frame">
+            <!-- Coloca tu archivo video.mp4 en la raíz del repositorio de GitHub -->
+            <video
+              id="main-video"
+              controls
+              playsinline
+              preload="metadata"
+              poster=""
+            >
+              <source src="./video.mp4" type="video/mp4" />
+              Tu navegador no soporta la reproducción de video.
+            </video>
+            <div id="video-fallback" class="video-fallback" hidden>
+              <p>Coloca tu archivo <code>video.mp4</code> en la raíz de tu repositorio de GitHub para que se reproduzca aquí.</p>
+            </div>
+          </div>
+
+          <!-- Texto pequeño solicitado justo debajo del video con el logo de Frito Lay inline -->
+          <p class="caption-note">
+            mala mía hermanasa, no compré unos mejores porque mielda, quedé
+            <span class="inline-logo-wrap" title="Frito Lay">
+              <img
+                src="./frito-lay-logo.png"
+                alt="Frito Lay"
+                class="inline-logo"
+                onerror="this.style.display='none'; this.nextElementSibling.hidden=false;"
+              />
+              <span class="inline-logo-fallback" hidden>[LOGO FRITO LAY]</span>
+            </span>
+            hasta que empiece a chambear o me caiga alguna vuelta (ah por cierto mandé otras marisqueritas porque me dió penita
+          </p>
+        </div>
+
+        <!-- Tira opcional para más stickers de WhatsApp -->
+        <div class="sticker-strip" aria-label="Espacios para stickers de WhatsApp">
+          <div class="sticker-slot sticker-chip" data-label="Sticker 7">
+            <img
+              src="./sticker-7.webp"
+              alt="Sticker de WhatsApp 7"
+              onerror="this.parentElement.classList.add('is-placeholder')"
+            />
+            <span class="sticker-hint">Sticker 7<br /><code>./sticker-7.webp</code></span>
+          </div>
+          <div class="sticker-slot sticker-chip" data-label="Sticker 8">
+            <img
+              src="./sticker-8.webp"
+              alt="Sticker de WhatsApp 8"
+              onerror="this.parentElement.classList.add('is-placeholder')"
+            />
+            <span class="sticker-hint">Sticker 8<br /><code>./sticker-8.webp</code></span>
+          </div>
+        </div>
+
+        <!-- Tarjeta inferior de despedida, pista y redirección de 75s -->
+        <footer class="glass-card redirect-card">
+          <p class="farewell-text">
+            Ya puedes cerrar la web, o esperar que redirija a algún vídeo random de YouTube.
+            Ah, y si aún no reconoces quién es el que está detrás del remitente, trata de adivinar con este código de pista:
+            <span class="clue-code">V31J</span>
+          </p>
+
+          <div class="countdown-box">
+            <div class="countdown-info">
+              <span>Redirigiendo automáticamente en</span>
+              <strong id="countdown-value" class="countdown-num">75s</strong>
+            </div>
+            <div class="countdown-bar">
+              <div id="countdown-fill" class="countdown-fill"></div>
+            </div>
+            <div class="countdown-actions">
+              <button id="btn-go-now" class="btn-mini" type="button">Ir al video ya</button>
+              <button id="btn-toggle-timer" class="btn-mini btn-ghost" type="button">Pausar</button>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
+```
