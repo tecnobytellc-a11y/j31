@@ -8,9 +8,8 @@
   --cobalt: #2563eb;
   --text: #f0fdf9;
   --muted: #94a3b8;
-  --glass-bg: rgba(8, 16, 22, 0.48);
-  --glass-border: rgba(110, 231, 183, 0.22);
-  --glass-highlight: rgba(56, 189, 248, 0.16);
+  --glass-bg: rgba(8, 16, 22, 0.56);
+  --glass-border: rgba(110, 231, 183, 0.24);
   --danger: #fb7185;
   --font-main: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -31,64 +30,66 @@ body {
   overflow-x: hidden;
 }
 
-/* ==================== FONDO ANIMADO MULTICAPA ==================== */
+/* ==================== FONDO ANIMADO OPTIMIZADO PARA MÓVIL ==================== */
 .bg-stage {
   position: fixed;
   inset: 0;
   z-index: 0;
   overflow: hidden;
   background:
-    radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.18), transparent 42%),
-    radial-gradient(circle at 80% 15%, rgba(0, 157, 255, 0.22), transparent 45%),
-    radial-gradient(circle at 50% 85%, rgba(6, 182, 212, 0.18), transparent 48%),
+    radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.2), transparent 46%),
+    radial-gradient(circle at 80% 15%, rgba(0, 157, 255, 0.22), transparent 48%),
+    radial-gradient(circle at 50% 85%, rgba(6, 182, 212, 0.18), transparent 50%),
     linear-gradient(135deg, #020406 0%, #051110 38%, #040d18 72%, #020407 100%);
+  transform: translateZ(0);
 }
 
 .aurora {
   position: absolute;
   border-radius: 50%;
-  filter: blur(85px);
-  opacity: 0.62;
-  mix-blend-mode: screen;
+  opacity: 0.42;
   pointer-events: none;
+  will-change: transform;
+  transform: translateZ(0);
 }
 
 .aurora-1 {
-  width: 52vw;
-  height: 52vw;
-  top: -16vw;
-  left: -12vw;
-  background: radial-gradient(circle, var(--green), rgba(16, 185, 129, 0.08) 65%, transparent 78%);
-  animation: driftOne 16s ease-in-out infinite alternate;
+  width: 60vw;
+  height: 60vw;
+  top: -22vw;
+  left: -18vw;
+  background: radial-gradient(circle, rgba(0, 245, 155, 0.55) 0%, rgba(16, 185, 129, 0.16) 42%, transparent 72%);
+  animation: driftOne 18s ease-in-out infinite alternate;
 }
 
 .aurora-2 {
-  width: 48vw;
-  height: 48vw;
-  bottom: -14vw;
-  right: -10vw;
-  background: radial-gradient(circle, var(--blue), rgba(37, 99, 235, 0.12) 62%, transparent 78%);
-  animation: driftTwo 19s ease-in-out infinite alternate;
+  width: 58vw;
+  height: 58vw;
+  bottom: -20vw;
+  right: -16vw;
+  background: radial-gradient(circle, rgba(0, 157, 255, 0.58) 0%, rgba(37, 99, 235, 0.16) 44%, transparent 72%);
+  animation: driftTwo 21s ease-in-out infinite alternate;
 }
 
 .aurora-3 {
-  width: 40vw;
-  height: 40vw;
-  top: 28%;
-  left: 30%;
-  background: radial-gradient(circle, var(--teal), rgba(0, 245, 155, 0.08) 60%, transparent 78%);
-  animation: driftThree 13s ease-in-out infinite alternate;
+  width: 48vw;
+  height: 48vw;
+  top: 26%;
+  left: 26%;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.42) 0%, rgba(0, 245, 155, 0.1) 45%, transparent 72%);
+  animation: driftThree 15s ease-in-out infinite alternate;
 }
 
 .grid-overlay {
   position: absolute;
-  inset: -40px;
+  inset: -48px;
   background-image:
-    linear-gradient(rgba(0, 245, 155, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 157, 255, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(0, 245, 155, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 157, 255, 0.045) 1px, transparent 1px);
   background-size: 48px 48px;
-  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.8), transparent 82%);
-  animation: gridPan 24s linear infinite;
+  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.78), transparent 82%);
+  animation: gridPan 26s linear infinite;
+  will-change: transform;
 }
 
 #particles-canvas {
@@ -120,7 +121,7 @@ body {
   position: relative;
   opacity: 0;
   transform: translateY(20px) scale(0.97);
-  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .view.active {
@@ -136,17 +137,16 @@ body {
 .glass-card {
   position: relative;
   width: 100%;
-  background: linear-gradient(145deg, rgba(10, 24, 28, 0.6), rgba(4, 10, 16, 0.52));
+  background: linear-gradient(145deg, rgba(10, 24, 28, 0.66), rgba(4, 10, 16, 0.58));
   border: 1px solid var(--glass-border);
   border-radius: 26px;
   padding: 34px 28px;
-  backdrop-filter: blur(22px) saturate(155%);
-  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
   box-shadow:
-    0 24px 70px rgba(0, 0, 0, 0.6),
+    0 20px 56px rgba(0, 0, 0, 0.55),
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 0 38px rgba(0, 245, 155, 0.08),
-    0 0 54px rgba(0, 157, 255, 0.08);
+    0 0 28px rgba(0, 245, 155, 0.08);
   overflow: hidden;
 }
 
@@ -163,7 +163,7 @@ body {
     rgba(0, 245, 155, 0.35)
   );
   background-size: 260% 260%;
-  animation: borderShift 7s ease infinite;
+  animation: borderShift 8s ease infinite;
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
@@ -278,7 +278,6 @@ body {
 
 .btn-neon:hover {
   transform: translateY(-2px) scale(1.015);
-  box-shadow: 0 14px 36px rgba(0, 245, 155, 0.4), 0 0 24px rgba(0, 157, 255, 0.4);
 }
 
 .btn-neon:active {
@@ -317,13 +316,13 @@ body {
   position: absolute;
   border-radius: 50%;
   border: 2px solid transparent;
+  will-change: transform;
 }
 
 .ring-outer {
   inset: 0;
   border-top-color: var(--green);
   border-right-color: var(--teal);
-  filter: drop-shadow(0 0 10px rgba(0, 245, 155, 0.7));
   animation: spin 2.8s linear infinite;
 }
 
@@ -331,7 +330,6 @@ body {
   inset: 16px;
   border-bottom-color: var(--blue);
   border-left-color: #38bdf8;
-  filter: drop-shadow(0 0 10px rgba(0, 157, 255, 0.75));
   animation: spinReverse 2.1s linear infinite;
 }
 
@@ -355,7 +353,6 @@ body {
   width: 68%;
   height: 2px;
   background: linear-gradient(90deg, transparent, var(--green), #fff, var(--blue), transparent);
-  box-shadow: 0 0 14px var(--green);
   animation: scanVertical 1.7s ease-in-out infinite alternate;
 }
 
@@ -366,10 +363,9 @@ body {
   font-size: 1.55rem;
   font-weight: 700;
   color: #fff;
-  text-shadow: 0 0 16px rgba(0, 245, 155, 0.8);
+  text-shadow: 0 0 12px rgba(0, 245, 155, 0.7);
 }
 
-/* Letras saltando en simultáneo */
 .jumping-text {
   margin: 0 0 10px;
   font-size: clamp(1.55rem, 4.4vw, 2.2rem);
@@ -387,9 +383,9 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 6px 14px rgba(0, 245, 155, 0.35));
   animation: letterJump 0.95s ease-in-out infinite;
   animation-delay: calc(var(--i) * 0.055s);
+  will-change: transform;
 }
 
 .jump-space {
@@ -419,14 +415,13 @@ body {
   width: 0%;
   border-radius: inherit;
   background: linear-gradient(90deg, var(--green), var(--teal), var(--blue));
-  box-shadow: 0 0 18px rgba(0, 245, 155, 0.65);
   transition: width 0.08s linear;
 }
 
 .progress-glare {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
   transform: translateX(-100%);
   animation: glareSweep 1.6s linear infinite;
 }
@@ -477,12 +472,14 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 22px rgba(0, 245, 155, 0.35));
-  animation: heroEnter 0.9s cubic-bezier(0.22, 1, 0.36, 1) both, gradientMove 5s linear infinite, heroFloat 3.6s ease-in-out infinite 0.9s;
+  animation: heroEnter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both, gradientMove 5s linear infinite;
 }
 
 .video-card {
   padding: 22px;
+  /* Evita blur pesado encima del video en teléfonos */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .video-frame {
@@ -492,10 +489,8 @@ body {
   overflow: hidden;
   border: 1px solid rgba(56, 189, 248, 0.32);
   background: #02060a;
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65);
-  pointer-events: none;
-  user-select: none;
-  -webkit-user-select: none;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+  transform: translateZ(0);
 }
 
 #main-video {
@@ -506,10 +501,31 @@ body {
   background: #000;
   pointer-events: none;
   user-select: none;
+  -webkit-user-select: none;
+  transform: translateZ(0);
 }
 
 #main-video::-webkit-media-controls {
   display: none !important;
+}
+
+.unmute-btn {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  z-index: 5;
+  border: 1px solid rgba(0, 245, 155, 0.55);
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: rgba(4, 14, 18, 0.82);
+  color: #ecfdf5;
+  font-family: var(--font-main);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  animation: pulse 1.8s ease-in-out infinite;
 }
 
 .video-fallback {
@@ -539,7 +555,6 @@ body {
   width: auto;
   vertical-align: middle;
   display: inline-block;
-  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.25));
 }
 
 .inline-logo-fallback {
@@ -560,15 +575,15 @@ body {
   height: 108px;
   border-radius: 22px;
   padding: 6px;
-  background: rgba(8, 22, 26, 0.45);
+  background: rgba(8, 22, 26, 0.55);
   border: 1px dashed rgba(0, 245, 155, 0.42);
-  backdrop-filter: blur(12px);
   display: grid;
   place-items: center;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
   transition: transform 0.28s ease, border-color 0.25s ease;
   animation: stickerFloat 4.2s ease-in-out infinite;
   z-index: 2;
+  will-change: transform;
 }
 
 .sticker-slot:hover {
@@ -684,7 +699,6 @@ body {
   font-weight: 700;
   color: #02120c;
   background: linear-gradient(90deg, var(--green), var(--blue));
-  box-shadow: 0 0 16px rgba(0, 245, 155, 0.45);
 }
 
 .countdown-box {
@@ -709,7 +723,6 @@ body {
   font-family: var(--font-mono);
   font-size: 1.15rem;
   color: var(--green);
-  text-shadow: 0 0 10px rgba(0, 245, 155, 0.5);
 }
 
 .countdown-bar {
@@ -759,23 +772,23 @@ body {
 
 /* ==================== KEYFRAMES ==================== */
 @keyframes driftOne {
-  from { transform: translate(0, 0) scale(1); }
-  to { transform: translate(12vw, 10vh) scale(1.18); }
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(10vw, 8vh, 0) scale(1.12); }
 }
 
 @keyframes driftTwo {
-  from { transform: translate(0, 0) scale(1); }
-  to { transform: translate(-11vw, -12vh) scale(1.16); }
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-10vw, -10vh, 0) scale(1.12); }
 }
 
 @keyframes driftThree {
-  from { transform: translate(-6vw, -4vh) scale(0.95); }
-  to { transform: translate(8vw, 7vh) scale(1.22); }
+  from { transform: translate3d(-5vw, -3vh, 0) scale(0.96); }
+  to { transform: translate3d(6vw, 5vh, 0) scale(1.14); }
 }
 
 @keyframes gridPan {
-  from { transform: translate(0, 0); }
-  to { transform: translate(48px, 48px); }
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(48px, 48px, 0); }
 }
 
 @keyframes borderShift {
@@ -792,7 +805,7 @@ body {
 
 @keyframes pulse {
   0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(0.8); }
+  50% { opacity: 0.65; transform: scale(0.95); }
 }
 
 @keyframes shakeX {
@@ -822,7 +835,7 @@ body {
 
 @keyframes letterJump {
   0%, 100% { transform: translateY(0) scale(1); }
-  25% { transform: translateY(-13px) scale(1.12); }
+  25% { transform: translateY(-13px) scale(1.1); }
   50% { transform: translateY(0) scale(0.96); }
 }
 
@@ -835,14 +848,9 @@ body {
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-@keyframes heroFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
-
 @keyframes stickerFloat {
   0%, 100% { translate: 0 0; }
-  50% { translate: 0 -9px; }
+  50% { translate: 0 -8px; }
 }
 
 /* ==================== RESPONSIVO ==================== */
@@ -850,6 +858,8 @@ body {
   .glass-card {
     padding: 24px 18px;
     border-radius: 22px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
 
   .sticker-tl,
