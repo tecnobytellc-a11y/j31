@@ -1,3 +1,4 @@
+
 const VALID_CODE = 'JMV-A09-J31';
 const LOADING_DURATION_MS = 6000;
 const REDIRECT_SECONDS = 75;
@@ -193,11 +194,11 @@ function startLoadingSequence() {
 /* ==================== PANTALLA PRINCIPAL Y CUENTA REGRESIVA ==================== */
 function showMainScreen() {
   showView('main');
-  setupVideoFallback();
+  setupEmbeddedVideo();
   startRedirectCountdown();
 }
 
-function setupVideoFallback() {
+function setupEmbeddedVideo() {
   if (!els.video) return;
   const source = els.video.querySelector('source');
   const markMissing = () => {
@@ -207,6 +208,15 @@ function setupVideoFallback() {
   if (source) {
     source.addEventListener('error', markMissing);
   }
+  els.video.addEventListener('pause', () => {
+    if (!els.video.ended) {
+      els.video.play().catch(() => {});
+    }
+  });
+  els.video.addEventListener('contextmenu', (e) => e.preventDefault());
+  els.video.muted = true;
+  els.video.loop = true;
+  els.video.play().catch(() => {});
 }
 
 function updateCountdownUI() {
@@ -255,3 +265,4 @@ function init() {
 }
 
 init();
+```
